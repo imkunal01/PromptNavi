@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Navigator for ChatGPT",
+  "version": "1.9.0",
+  "description": "Navigate long ChatGPT conversations with a beautiful prompt history panel.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Prompt Navigator"
+  }
+}
