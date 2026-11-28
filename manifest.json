@@ -1,14 +1,19 @@
 {
   "manifest_version": 3,
-  "name": "Prompt Navigator for ChatGPT",
-  "version": "1.9.0",
-  "description": "Navigate long ChatGPT conversations with a beautiful prompt history panel.",
+  "name": "PromptNavi — AI Prompt Navigator & Productivity Studio",
+  "version": "2.0.0",
+  "description": "Navigate, search, organize, and supercharge your ChatGPT conversations with a smart outline, prompt templates, analytics, and exporter.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "clipboardWrite",
+    "scripting"
+  ],
   "host_permissions": [
     "https://chat.openai.com/*",
     "https://chatgpt.com/*"
@@ -19,13 +24,15 @@
         "https://chat.openai.com/*",
         "https://chatgpt.com/*"
       ],
-      "js": ["content.js"]
+      "js": ["content.js"],
+      "run_at": "document_idle"
     }
   ],
   "background": {
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Prompt Navigator"
+    "default_title": "Toggle PromptNavi (Alt + P)"
   }
 }
+
